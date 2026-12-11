@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { predictions } from '../assets/predictions'
 
 const heroVideo = '/video/hero.mp4'
@@ -137,7 +137,10 @@ function showPrediction() {
   url.searchParams.set('prediction', String(index))
   window.history.replaceState({}, '', url)
 }
-
+onMounted(() => {
+  window.Telegram?.WebApp?.ready()
+  window.Telegram?.WebApp?.expand()
+})
 </script>
 
 <template>
