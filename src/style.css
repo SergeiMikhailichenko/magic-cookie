@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+/* body {
+  margin: 0;
+  background-color: black;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+
+} */
+
+
+@theme {
+  --font-sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: black;
+    color: white;
+  }
+}
