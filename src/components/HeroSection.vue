@@ -3,6 +3,7 @@ import { ref, onMounted } from 'vue'
 import { predictions } from '../assets/predictions'
 
 const heroVideo = '/video/hero.mp4'
+const dogPaw = '/dog-paw-click.svg'
 // const heroImage = '/images/hero-poster.jpeg'
 
 const videoEl = ref<HTMLVideoElement | null>(null)
@@ -149,7 +150,7 @@ onMounted(() => {
     class="relative flex min-h-[100svh] items-center overflow-hidden bg-black"
   >
    <div
-    class="absolute left-1/2 top-1/2 w-full max-w-[1280px] -translate-x-1/2 -translate-y-1/2"
+    class="absolute left-1/2 top-1/2 w-[150%] max-w-[1280px] -translate-x-1/2 -translate-y-1/2"
   >
     <video
       ref="videoEl"
@@ -176,6 +177,24 @@ onMounted(() => {
       aria-label="Запустить видео"
       @click="playVideo"
     />
+
+<div
+  v-if="!isPlaying && !videoEnded"
+  class="pointer-events-none absolute inset-0 z-10"
+  aria-hidden="true"
+>
+
+  <!-- Пульсирующий пальчик -->
+  <img
+  :src="dogPaw"
+  alt=""
+  class="pointer-events-none absolute left-[59%] top-[50%] z-20 h-16 w-16 -translate-x-1/2 -translate-y-1/2"
+  />
+
+</div>
+
+
+
   </div>
   <Transition name="prediction">
     <p v-if="videoEnded" class="absolute left-1/2 top-[calc(50%-12px)] md:top-[calc(50%-4px)] lg:top-[calc(50%-24px)] -translate-x-1/2 max-w-24 md:max-w-45 lg:max-w-60 text-center text-[7px] md:text-xs lg:text-lg uppercase -rotate-9 font-medium text-black">
@@ -226,4 +245,5 @@ onMounted(() => {
 .prediction-enter-from {
   opacity: 0;
 }
+
 </style>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title">
+  <title id="title">Нажимающая собачья лапка</title>
+  <style>
+    .paw { transform-box: fill-box; transform-origin: center bottom; animation: paw-press 1.35s ease-in-out infinite; }
+    .toe, .pad { transform-box: fill-box; transform-origin: center bottom; animation: pads-press 1.35s ease-in-out infinite; }
+    .toe:nth-child(2) { animation-delay: .025s; }
+    .toe:nth-child(3) { animation-delay: .05s; }
+    .toe:nth-child(4) { animation-delay: .075s; }
+    .ripple { transform-box: fill-box; transform-origin: center; animation: ripple 1.35s ease-out infinite; }
+    @keyframes paw-press {
+      0%, 48%, 100% { transform: translateY(0) scale(1); }
+      60%, 72% { transform: translateY(5px) scale(.97, .94); }
+    }
+    @keyframes pads-press {
+      0%, 48%, 100% { transform: scale(1); }
+      60%, 72% { transform: scale(1.04, .84); }
+    }
+    @keyframes ripple {
+      0%, 48% { opacity: 0; transform: scale(.55); }
+      58% { opacity: .4; }
+      78%, 100% { opacity: 0; transform: scale(1.25); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .paw, .toe, .pad, .ripple { animation: none; }
+    }
+  </style>
+  <ellipse class="ripple" cx="80" cy="88" rx="57" ry="48" fill="none" stroke="#f5d99c" stroke-width="3" opacity="0"/>
+  <g class="paw" fill="#fff2d6">
+    <ellipse class="toe" cx="63" cy="37" rx="15" ry="22" transform="rotate(-10 63 37)"/>
+    <ellipse class="toe" cx="97" cy="37" rx="15" ry="22" transform="rotate(10 97 37)"/>
+    <ellipse class="toe" cx="35" cy="67" rx="14" ry="21" transform="rotate(-30 35 67)"/>
+    <ellipse class="toe" cx="125" cy="67" rx="14" ry="21" transform="rotate(30 125 67)"/>
+    <path class="pad" d="M80 68c-12 0-18 10-24 18-7 9-18 20-17 32 1 11 12 17 25 14 7-2 11-5 16-5s10 3 17 5c13 3 24-3 25-14 1-12-10-23-17-32-7-9-13-18-25-18Z"/>
+  </g>
+</svg>
