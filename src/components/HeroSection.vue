@@ -3,7 +3,7 @@ import { ref, onMounted } from 'vue'
 import { predictions } from '../assets/predictions'
 
 const heroVideo = '/video/hero.mp4'
-const dogPaw = '/dog-paw-click.svg'
+const cursorClick = '/cursor-finger-click.svg'
 // const heroImage = '/images/hero-poster.jpeg'
 
 const videoEl = ref<HTMLVideoElement | null>(null)
@@ -186,21 +186,21 @@ onMounted(() => {
 
   <!-- Пульсирующий пальчик -->
   <img
-  :src="dogPaw"
+  :src="cursorClick"
   alt=""
-  class="pointer-events-none absolute left-[59%] top-[50%] z-20 h-16 w-16 -translate-x-1/2 -translate-y-1/2"
+  class="pointer-events-none absolute left-[59%] top-[50%] z-20 h-16 w-16 -translate-x-1/2 -translate-y-1/2 opacity-60"
   />
 
 </div>
 
 
 
+<Transition name="prediction">
+  <p v-if="videoEnded" class="absolute left-1/2 top-[44.5%] flex -translate-x-1/2 w-1/4 h-1/6 overflow-hidden items-center justify-center text-center text-[clamp(8px,1.5vw,18px)] uppercase -rotate-9 font-medium text-black">
+  {{ prediction }}
+</p>
+</Transition>
   </div>
-  <Transition name="prediction">
-    <p v-if="videoEnded" class="absolute left-1/2 top-[calc(50%-12px)] md:top-[calc(50%-4px)] lg:top-[calc(50%-24px)] -translate-x-1/2 max-w-24 md:max-w-45 lg:max-w-60 text-center text-[7px] md:text-xs lg:text-lg uppercase -rotate-9 font-medium text-black">
-    {{ prediction }}
-  </p>
-  </Transition>
 
 <Transition name="share">
   <div
