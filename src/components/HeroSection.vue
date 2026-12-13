@@ -319,7 +319,7 @@ onMounted(() => {
   <img
   :src="cursorClick"
   alt=""
-  class="pointer-events-none absolute left-[59%] top-[50%] z-20 h-16 w-16 -translate-x-1/2 -translate-y-1/2 opacity-60"
+  class="pointer-events-none absolute left-[59%] top-[50%] z-20 h-8 w-8 -translate-x-1/2 -translate-y-1/2 opacity-60"
   />
 
 </div>
